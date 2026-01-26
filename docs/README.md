@@ -69,7 +69,7 @@ locate the setting to change the configuration runtimes and add the .jar file to
 __________________________________________________________________________________________________________________________________________ 
 
 
->> NOTE on different OSes resolve the directory operator / in linux and \\ on windows
+> NOTE on different OSes resolve the directory operator / in linux and \\ on windows
 
 
 @author:kelly_
