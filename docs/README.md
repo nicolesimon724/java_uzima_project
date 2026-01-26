@@ -30,7 +30,7 @@ we use bash code to compile every .java file in the project, it uses linux built
  ie: javac -cp jdbcpath/ -d output_directory_path/ $(find com/ -name "*.java")
 
 to run the program: 
-  java -cp output_directory_path:jdbcpath com.project.MainClass 
+  java -cp output_directory_path:jdbcpath com.project.App.MainClass 
 
   ~Vs Code 
 open the folder and add the jdbc to the settings.json to make it within the runtime compile classpath
