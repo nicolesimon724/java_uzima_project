@@ -8,8 +8,8 @@
 canNameVariablesHoweverIWant="/tmp/dbmade"
 
 if [ ! -f "$canNameVariablesHoweverIWant" ]; then
-
-  mysql -u root -p <./src/main/sql/uzima_shema.sql
+  db="src/main/sql/uzima_schema.sql"
+  mysql -u root -p <"$db"
   touch "$canNameVariablesHoweverIWant"
 
 fi
