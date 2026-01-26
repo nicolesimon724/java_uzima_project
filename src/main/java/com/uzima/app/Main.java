@@ -1,7 +1,8 @@
 package com.uzima.app;
 
-import com.uzima.ui.CentralUI;
 import javax.swing.SwingUtilities;
+
+import com.uzima.ui.CentralUI;
 
 /**
  * This is the entry point of the program execution for the uzima project
@@ -20,7 +21,7 @@ public class Main {
   // main method
   public static void main(String[] args) {
     SwingUtilities.invokeLater(() -> {
-      CentralUI ui = new CentralUI();
+      final CentralUI ui = new CentralUI();
       ui.setVisible(true);
     });
 
