@@ -16,19 +16,17 @@ the system connects to a chosen DBMS and stores client and enterprose details wi
 
 the program can be clonned from github, with it comes a script if youre on linux, just run 
 
-```
-```
 
 ``` 
 
   git clone https://github.com/KellyO-O/uzima_project.git
    chmod +x run.sh 
-  ./run.sh 
+  ./run.sh
+   
 ```
-```
-```
-```
-```
+
+
+
 
 
 ### for hardworking ones 
