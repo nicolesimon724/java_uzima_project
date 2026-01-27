@@ -20,7 +20,7 @@ logFile=".logs"
 
 if [ ! -f "$logFile" ]; then
   touch "$logFile"
-  echo -e "${logFile}\nbin" >.gitignore
+  echo -e "${logFile}\nbin\nout/" >.gitignore
 fi
 
 binFileIsHeree="bin"
@@ -34,7 +34,7 @@ if [ -d "$binFileIsHeree" ]; then
 else
   project=$(basename "$PWD")
   echo $project
-  bin=$(find /home/kellyy/.local/share/java/workspace/${project} -type d -path "*/bin")
+  bin=$(find "$HOME"/.local/share/java/workspace/${project} -type d -path "*/bin")
   echo "$bin"
 
   ln -s "$bin" bin
