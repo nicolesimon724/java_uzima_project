@@ -3,6 +3,7 @@ package com.uzima.utils;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 /**
  * DBUtil - central utility for getting JDBC connections.
@@ -14,20 +15,21 @@ import java.sql.SQLException;
  * @author Kelly
  */
 public class DBUtil {
-  private static final String URL = "jdbc:mariadb://localhost:3306/uzima";
-  private static final String USER = "root";
-  private static final String PASS = "kellyy";
+  private static final String URL = "jdbc:sqlite:uzima.db";
 
   static {
     try {
       Class.forName("com.mysql.cj.jdbc.Driver");
     } catch (ClassNotFoundException ex) {
-      System.err.println("MariaDB JDBC Driver not found.");
+      System.err.println("sqllite JDBC Driver not found.");
       ex.printStackTrace();
     }
   }
 
   public static Connection getConnection() throws SQLException {
-    return DriverManager.getConnection(URL, USER, PASS);
+    Connection con = DriverManager.getConnection(URL);
+    Statement st = con.createStatement();
+    st.execute("PRAGMA foreign_keys = ON;");
+    return con;
   }
 }

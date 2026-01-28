@@ -1,0 +1,3 @@
+Main-Class: com.uzima.app.Main 
+Class-Path: lib/sqlite.jar
+

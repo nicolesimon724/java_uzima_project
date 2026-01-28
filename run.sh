@@ -8,8 +8,9 @@
 canNameVariablesHoweverIWant="/tmp/dbmade"
 
 if [ ! -f "$canNameVariablesHoweverIWant" ]; then
-  db="src/main/sql/uzima_schema.sql"
-  mysql -u root -p <"$db"
+  sql="src/main/sql/uzima_schema.sql"
+  db="uzima.db"
+  sqlite3 "$db" <"$sql"
   touch "$canNameVariablesHoweverIWant"
 
 fi
@@ -27,7 +28,7 @@ binFileIsHeree="bin"
 
 if [ -d "$binFileIsHeree" ]; then
 
-  java -cp bin:lib/mariadb.jar com.uzima.app.Main >>"$logFile" 2>&1
+  java -cp bin:lib/sqlite.jar com.uzima.app.Main >>"$logFile" 2>&1
 
   echo "Running From jdtls symlink : done"
   exit 0
@@ -44,7 +45,7 @@ else
 
   else
     echo "Symlink has been made"
-    java -cp bin:lib/mariadb.jar com.uzima.app.Main >>"$logFile" 2>&1
+    java -cp bin:lib/sqlite.jar com.uzima.app.Main >>"$logFile" 2>&1
     echo "running from jdtls symlink : done"
     exit 0
   fi
@@ -60,6 +61,6 @@ javac -d out/ -sourcepath src/main/java $(find src/main/java/com -name "*.java")
 cp -r src/main/java/com/uzima/ui/images/ out/com/uzima/ui/
 
 #run it
-java -cp out:lib/mariadb.jar com.uzima.app.Main >>"$logFile" 2>&1
+java -cp out:lib/sqlite.jar com.uzima.app.Main >>"$logFile" 2>&1
 
 echo "running from compiled out/ directory done"

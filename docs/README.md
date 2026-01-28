@@ -5,8 +5,11 @@ the system connects to a chosen DBMS and stores client and enterprose details wi
 
 ## requirements 
 
-* java8+ -lambda support
-* MySQL or MariaDB server
+* java 8 -lambda support 
+   - java jdk21 to run the jar,
+   - on windows, an additional jre is bundled with the .exe, the .exe wrapper will select the bundled java25 or an appropriate one on     your  system, depending on the condition it is minimally jdk21 
+
+* sqlite3 
 *  neovim /vs code/ or a java IDE 
 * Appropriate JDBC server 
 
@@ -20,19 +23,30 @@ the program can be clonned from github, with it comes a script if youre on linux
 ``` 
 
   git clone https://github.com/KellyO-O/uzima_project.git
-   chmod +x run.sh 
+  chmod +x run.sh 
   ./run.sh
    
 ```
 
+> on windows?
 
+```
 
+ git clone https://github.com/KellyO-O/uzima_project.git 
+ UzimaSystem.exe 
+  
+```
 
+> crossplatform alternative is the jar, works as long as you have a JDK
+
+` java -jar UzimaSystem.jar`
 
 ### for hardworking ones 
 
-First boot the MySQL server or MariaDB or the Appropriate DBMS;
-once booted, run the src/sql/uzima_schema.db to setup a database and tables used 
+using sqlite3, run the src/main/sql/uzima_schema.db to setup a database and tables used 
+
+` sqlite3 uzima.db < src/main/sql/uzima_schema.db `
+
 make sure to resolve the full working path while using source, either go to the directory its located and start the database server there or provide a full working path from either ~windows~ C:// or linux /home/ 
 use:
 
@@ -43,7 +57,7 @@ this runs the .db file, the which sets up the database for the application, eg a
 
 :rocket: additionally you can run it through  ***recommended*** 
 
-`mysql -u root -p < src/sql/uzima_schema.db` 
+`sqlite3 uzima.db < src/sql/uzima_schema.db` 
 
 the project was made on antix linux and uses the command line as the primary launch operation, however it can be run through VS Code.
 
@@ -69,7 +83,8 @@ locate the setting to change the configuration runtimes and add the .jar file to
 __________________________________________________________________________________________________________________________________________ 
 
 
-> NOTE on different OSes resolve the directory operator / in linux and \\ on windows
+> NOTE ~on different OSes resolve the directory operator / in linux and \\ on windows~
+>	issue was fixed with the use of Class.class.getResource()
 
 
 @author:kelly_

@@ -1,63 +1,60 @@
-DROP DATABASE IF EXISTS uzima;
-CREATE DATABASE uzima;
-USE uzima;
 
 -- clients table
 CREATE TABLE clients (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(150) NOT NULL,
-    category ENUM('Industrial','Commercial','Domestic') NOT NULL,
-    address VARCHAR(255),
-    phone VARCHAR(50),
-    borehole_location VARCHAR(255),
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    category TEXT CHECK(category IN ('Industrial','Commercial','Domestic')) NOT NULL,
+    address TEXT,
+    phone TEXT,
+    borehole_location TEXT,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
 
 -- drilling_types
 CREATE TABLE drilling_types (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    down_payment DECIMAL(12,2) NOT NULL
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    down_payment REAL NOT NULL
 );
 
 -- pump_types
 CREATE TABLE pump_types (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    base_cost DECIMAL(12,2) NOT NULL
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    base_cost REAL NOT NULL
 );
 
 -- tank_charges
 CREATE TABLE tank_charges (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    capacity_litres INT NOT NULL,
-    cost DECIMAL(12,2) NOT NULL
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    capacity_litres INTEGER NOT NULL,
+    cost REAL NOT NULL
 );
 
 -- plumbing_charges
 CREATE TABLE plumbing_charges (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    pipe_type VARCHAR(100) NOT NULL,
-    cost_per_meter DECIMAL(10,2) NOT NULL,
-    outlet_cost DECIMAL(10,2) NOT NULL
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    pipe_type TEXT NOT NULL,
+    cost_per_meter REAL NOT NULL,
+    outlet_cost REAL NOT NULL
 );
 
 -- transactions (services requested)
 CREATE TABLE transactions (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    client_id INT NOT NULL,
-    drilling_type_id INT,
-    pump_type_id INT,
-    tank_charge_id INT,
-    plumbing_id INT,
-    depth_m INT DEFAULT 0,
-    height_m INT DEFAULT 0,
-    pipe_length_m DECIMAL(8,2) DEFAULT 0,
-    pipe_diameter_in DECIMAL(6,2) DEFAULT 0,
-    outlets INT DEFAULT 0,
-    survey_fee DECIMAL(12,2) DEFAULT 0,
-    local_authority_fee DECIMAL(12,2) DEFAULT 0,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    client_id INTEGER NOT NULL,
+    drilling_type_id INTEGER,
+    pump_type_id INTEGER,
+    tank_charge_id INTEGER,
+    plumbing_id INTEGER,
+    depth_m INTEGER DEFAULT 0,
+    height_m INTEGER DEFAULT 0,
+    pipe_length_m REAL DEFAULT 0,
+    pipe_diameter_in REAL DEFAULT 0,
+    outlets INTEGER DEFAULT 0,
+    survey_fee REAL DEFAULT 0,
+    local_authority_fee REAL DEFAULT 0,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (client_id) REFERENCES clients(id) ON DELETE CASCADE,
     FOREIGN KEY (drilling_type_id) REFERENCES drilling_types(id),
     FOREIGN KEY (pump_type_id) REFERENCES pump_types(id),
@@ -67,11 +64,11 @@ CREATE TABLE transactions (
 
 -- payments
 CREATE TABLE payments (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    transaction_id INT NOT NULL,
-    amount DECIMAL(12,2) NOT NULL,
-    paid_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    method VARCHAR(50),
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    transaction_id INTEGER NOT NULL,
+    amount REAL NOT NULL,
+    paid_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    method TEXT,
     FOREIGN KEY (transaction_id) REFERENCES transactions(id) ON DELETE CASCADE
 );
 
